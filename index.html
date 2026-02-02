@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>For My Girlfriend ❤️</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: #ffe4ec;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: Arial, sans-serif;
+    }
+
+    .card {
+      background: #fff0f5;
+      padding: 50px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+      max-width: 430px;
+    }
+
+    h1 {
+      color: #ff4f8b;
+      margin-bottom: 30px;
+    }
+
+    input {
+      padding: 12px;
+      width: 80%;
+      border-radius: 10px;
+      border: 2px solid #ff6fa5;
+      font-size: 16px;
+      margin-bottom: 15px;
+    }
+
+    button {
+      background: #ff6fa5;
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      margin: 10px;
+      border-radius: 15px;
+      font-size: 18px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ff4f8b;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1 id="question">Hello girlfriend ❤️<br>Do you still love me?</h1>
+    <div id="buttons">
+      <button onclick="next()">Of course</button>
+      <button onclick="next()">Always</button>
+    </div>
+  </div>
+
+  <script>
+    let step = 0;
+    let customDate = "";
+
+    function next() {
+      step++;
+      const q = document.getElementById("question");
+      const b = document.getElementById("buttons");
+
+      if (step === 1) {
+        q.innerHTML = "Good choice ❤️<br>What kind of date do you want?";
+        b.innerHTML = `
+          <button onclick="next()">Movie night</button>
+          <button onclick="next()">Romantic dinner</button>
+          <button onclick="custom()">Something else</button>
+        `;
+      }
+
+      else if (step === 2) {
+        q.innerHTML = "And how much do you love me?";
+        b.innerHTML = `
+          <button onclick="next()">A lot</button>
+          <button onclick="next()">Too much</button>
+        `;
+      }
+
+      else if (step === 3) {
+        showCartiQuestion();
+      }
+
+      else if (step === 4) {
+        q.innerHTML = "Okay… last question ❤️";
+        b.innerHTML = `
+          <button onclick="valentine()">Continue</button>
+        `;
+      }
+    }
+
+    function custom() {
+      const q = document.getElementById("question");
+      const b = document.getElementById("buttons");
+
+      q.innerHTML = "Tell me what you want to do with me ❤️";
+      b.innerHTML = `
+        <input id="customDate" placeholder="Type here...">
+        <br>
+        <button onclick="saveCustom()">Done</button>
+      `;
+    }
+
+    function saveCustom() {
+      customDate = document.getElementById("customDate").value;
+      next();
+    }
+
+    /* CARTI QUESTION – CORECT */
+    function showCartiQuestion() {
+      const q = document.getElementById("question");
+      const b = document.getElementById("buttons");
+
+      q.innerHTML = "Do u think I am Carti or not?";
+      b.innerHTML = `
+        <button onclick="cartiYes()">YES</button>
+        <button onclick="cartiNo()">NO</button>
+      `;
+    }
+
+    function cartiNo() {
+      const q = document.getElementById("question");
+      const b = document.getElementById("buttons");
+
+      q.innerHTML = "WTF DO U MEAN BABY";
+      b.innerHTML = `
+        <button onclick="showCartiQuestion()">Try again</button>
+      `;
+    }
+
+    function cartiYes() {
+      const q = document.getElementById("question");
+      const b = document.getElementById("buttons");
+
+      q.innerHTML = "Good baby ❤️";
+      b.innerHTML = `
+        <button onclick="next()">Continue</button>
+      `;
+    }
+
+    function valentine() {
+      const q = document.getElementById("question");
+      const b = document.getElementById("buttons");
+
+      q.innerHTML = "Will you be my Valentine? ❤️";
+      b.innerHTML = `
+        <button onclick="yes()">YES</button>
+        <button onclick="no()">NO</button>
+      `;
+    }
+
+    function yes() {
+      document.body.innerHTML = `
+        <div style="
+          height:100vh;
+          background:#ff4f8b;
+          display:flex;
+          justify-content:center;
+          align-items:center;
+          color:white;
+          font-size:34px;
+          text-align:center;
+          font-family:Arial;
+          padding:20px;
+        ">
+          YAAAAY ❤️❤️❤️<br>
+          I LOVE U THE MOST BABY HShdHAdhSad<br><br>
+          ${customDate ? "Your choice: " + customDate + " ❤️" : ""}
+        </div>
+      `;
+    }
+
+    function no() {
+      alert("Wrong answer");
+    }
+  </script>
+
+</body>
+</html>
